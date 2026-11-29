@@ -1,0 +1,14 @@
+$kind: http-request
+url: https://dummyjson.com/users/add
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Alex",
+      "salary": 60000,
+      "age": 28
+    }
+order: 3000
