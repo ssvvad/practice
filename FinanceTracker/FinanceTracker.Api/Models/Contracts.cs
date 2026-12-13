@@ -6,7 +6,7 @@ namespace FinanceTracker.Api.Models;
 
 public sealed record CategoryInput(
     [Required, StringLength(120), RegularExpression(@"[^\r\n]+" )] string Name,
-    [Range(typeof(decimal), "0", "1000000000")] decimal MonthlyBudget,
+    [Range(typeof(decimal), "0", "1000000000", ParseLimitsInInvariantCulture = true)] decimal MonthlyBudget,
     bool IsActive = true);
 
 public sealed record ExpenseItemInput(
@@ -16,7 +16,7 @@ public sealed record ExpenseItemInput(
 
 public sealed record TransactionInput(
     [Required] DateOnly? Date,
-    [Range(typeof(decimal), "0.01", "1000000")] decimal Amount,
+    [Range(typeof(decimal), "0.01", "1000000", ParseLimitsInInvariantCulture = true)] decimal Amount,
     [StringLength(250), RegularExpression(@"[^\r\n]*")] string? Comment,
     [Range(1, int.MaxValue)] int ExpenseItemId);
 
